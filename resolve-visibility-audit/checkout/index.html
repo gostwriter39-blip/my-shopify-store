@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Local Visibility Audit order | Resolve Enterprises</title><meta name="robots" content="noindex">
+<style>
+:root{--navy:#0b1f3a;--navy-2:#12294a;--navy-3:#1b3760;--ink:#14233b;--muted:#4a5a72;--line:#d9e0ea;--soft:#f4f6fa;--accent:#f2a900;--accent-dark:#b87c00}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--soft)}
+a{color:var(--navy-3)}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+header{background:var(--navy);padding:1rem}header a{color:#fff;text-decoration:none;font-weight:700}header span{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;color:var(--navy);margin:.25rem 0 .75rem}
+h2{font-size:1.2rem;color:var(--navy);margin:0 0 .75rem}
+.lead{color:var(--muted);font-size:1.15rem;margin:0 0 1.5rem}
+.steps{display:flex;gap:.5rem;list-style:none;padding:0;margin:0 0 1.5rem;counter-reset:s}
+.steps li{flex:1;counter-increment:s;text-align:center;font-size:.82rem;font-weight:700;color:var(--muted);position:relative;padding-top:2.4rem}
+.steps li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:1.9rem;height:1.9rem;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.steps li.on{color:var(--navy)}.steps li.on::before{background:var(--accent);border-color:var(--accent);color:var(--navy);animation:pulse 2s ease-in-out infinite}
+.steps li.done::before{background:var(--navy);border-color:var(--navy);color:#fff;content:"\2713"}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:.95rem;left:calc(50% + 1.1rem);right:calc(-50% + 1.1rem);height:2px;background:var(--line)}
+.steps li.done:not(:last-child)::after{background:var(--navy)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,169,0,.5)}50%{box-shadow:0 0 0 8px rgba(242,169,0,0)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1.1rem;box-shadow:0 6px 18px rgba(11,31,58,.06)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.9rem;margin-bottom:.9rem}
+.price b{font-size:2.4rem;color:var(--navy);line-height:1}
+.price span{color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:.35rem 0 .35rem 2rem;opacity:0;transform:translateX(-10px);animation:in .5s ease forwards}
+.ticks li::before{content:"\2713";position:absolute;left:0;top:.35rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--navy);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.ticks li:nth-child(1){animation-delay:.15s}.ticks li:nth-child(2){animation-delay:.3s}.ticks li:nth-child(3){animation-delay:.45s}.ticks li:nth-child(4){animation-delay:.6s}.ticks li:nth-child(5){animation-delay:.75s}.ticks li:nth-child(6){animation-delay:.9s}.ticks li:nth-child(7){animation-delay:1.05s}.ticks li:nth-child(8){animation-delay:1.2s}
+@keyframes in{to{opacity:1;transform:none}}
+.guar{background:var(--navy);color:#fff;border-left:6px solid var(--accent)}
+.guar h2{color:#fff}.guar p{margin:0}
+.btn{display:block;width:100%;text-align:center;background:var(--accent);color:var(--navy);font-weight:800;font-size:1.15rem;padding:1.1rem 1.25rem;border-radius:12px;text-decoration:none;min-height:56px;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;box-shadow:0 6px 0 var(--accent-dark)}
+.btn:hover{transform:translateY(-2px);background:#ffbd2e;box-shadow:0 8px 0 var(--accent-dark)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accent-dark)}
+.btn.alt{background:var(--navy);color:#fff;box-shadow:0 6px 0 #000}
+.fine{font-size:.9rem;color:var(--muted);text-align:center;margin:1rem 0 0}
+.next{list-style:none;margin:0;padding:0;counter-reset:n}
+.next li{counter-increment:n;position:relative;padding:.6rem 0 .6rem 3rem;border-left:0}
+.next li::before{content:counter(n);position:absolute;left:0;top:.45rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.next strong{display:block;color:var(--navy)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ticks li{opacity:1;transform:none}.confetti{display:none}}
+</style></head><body>
+<header><a href="/">Resolve Enterprises <span>/ Local Visibility Audit</span></a></header>
+<main class="wrap">
+<ol class="steps" aria-label="Checkout progress"><li class="on" aria-current="step">Your order</li><li>Secure payment</li><li>Your audit</li></ol>
+<h1>You're one step from finding what's costing you calls.</h1>
+<p class="lead">Here's exactly what you're getting. Then a secure payment page, and I get to work.</p>
+<section class="card" aria-labelledby="o-h">
+<h2 id="o-h">Local Visibility Audit</h2>
+<div class="price"><b>$300</b><span>one-time, paid upfront</span></div>
+<ul class="ticks">
+<li>10-page PDF, delivered within 48 hours</li>
+<li>20-minute walkthrough call</li>
+<li>Your Google Business Profile checked: completeness, categories, hours, services</li>
+<li>Your reviews analyzed: volume, rating, reply rate, repeated themes</li>
+<li>Photo and post activity, plus your website's first impression on mobile</li>
+<li>Comparison with the 3 businesses ranking above you</li>
+<li>Estimated cost of inaction, with the method shown</li>
+<li>Prioritized 30-day action plan</li>
+</ul></section>
+<section class="card guar" aria-labelledby="g-h"><h2 id="g-h">Our guarantee</h2><p>"If you don't find at least three fixes in this audit worth more than $300 to you, I'll refund it in full."</p></section>
+<section class="card" aria-labelledby="w-h"><h2 id="w-h">What the payment page will ask for</h2>
+<p style="margin:0">Your email and phone, your business name, and your Google listing name and city, so I know exactly which listing to check. No logins or passwords, ever. I work from your public listing.</p></section>
+<a class="btn" href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" rel="noopener">Continue to secure payment &mdash; $300 &rarr;</a>
+<p class="fine">Payment is handled by Stripe. No ranking, revenue or call-volume results are guaranteed. <a href="/">Back to the site</a></p>
+</main></body></html>
