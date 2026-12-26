@@ -171,6 +171,26 @@ header.site nav{display:flex;align-items:center;white-space:nowrap}
 .guarantee p{margin:0;font-size:1.2rem}
 .price-note{font-size:.95rem;color:var(--muted);margin-top:1.25rem}
 
+/* Client words / audit carousel */
+.client-words .new-business{background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-top:1.5rem}
+.client-words .new-business p{margin:0;color:var(--muted);font-size:1.05rem}
+.client-words blockquote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.75rem;margin:2rem 0 0}
+.client-words blockquote p{margin:0 0 .75rem;color:var(--navy);font-size:1.1rem}
+.client-words blockquote footer{color:var(--muted);font-size:.95rem}
+.audit-carousel{margin-top:1.5rem}
+.audit-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.audit-track::-webkit-scrollbar{display:none}
+.audit-slide{flex:0 0 min(86%,34rem);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--radius);padding:1.5rem 1.75rem;min-height:13rem}
+.audit-slide .num{color:var(--accent-dark);font-weight:800;letter-spacing:.08em;font-size:.85rem}
+.audit-slide h3{margin:.5rem 0 .6rem;color:var(--navy);font-size:1.35rem}
+.audit-slide p{margin:0;color:var(--muted);font-size:1.05rem}
+.audit-controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.audit-dots{display:flex;gap:.45rem}
+.audit-dots button{width:.7rem;height:.7rem;border-radius:50%;border:0;background:#cbd5e1;padding:0;cursor:pointer}
+.audit-dots button[aria-current="true"]{background:var(--accent-dark)}
+.audit-arrows{display:flex;gap:.5rem}
+.audit-arrows button{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.25rem;cursor:pointer}
+
 /* FAQ */
 .faq{background:var(--soft)}
 details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem}
@@ -253,6 +273,31 @@ summary:hover{color:var(--navy-3)}
 .form-note{font-size:.92rem;color:var(--muted);margin:.5rem 0 0}
 @media (min-width:768px){.fields{grid-template-columns:1fr 1fr}}
 .fine a{color:#ffd877}
+
+/* Dec 24 preview improvements */
+.brand{display:flex;align-items:center;gap:.7rem;line-height:1.15}
+.brand img{width:118px;height:34px;object-fit:cover;border-radius:7px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column}.brand-text strong{font-size:1.02rem;letter-spacing:.01em}
+.brand-text span{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.trust-strip{background:#fff;border-bottom:1px solid var(--line)}
+.trust-strip .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;padding-top:.9rem;padding-bottom:.9rem;color:var(--muted);font-size:.95rem;font-weight:600}
+.trust-strip b{color:var(--navy)}
+.path-grid{display:grid;gap:1.25rem;margin-top:2rem}
+.path-card{border-radius:14px;padding:1.6rem;border:1px solid var(--line);background:#fff}
+.path-card.free{border-top:6px solid #2e7d5b}.path-card.paid{border-top:6px solid var(--accent);box-shadow:0 12px 30px rgba(11,31,58,.10)}
+.path-card .price{font-size:2rem;font-weight:800;color:var(--navy)}
+.path-card ul{color:var(--muted);padding-left:1.2rem}
+.footer-logo{width:min(420px,100%);height:auto;border-radius:12px;margin-bottom:1.2rem;display:block}
+.hero .cta-row .btn{min-width:230px}
+@media(min-width:768px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ header.site .wrap{padding-top:.65rem;padding-bottom:.65rem}
+ .brand img{width:92px;height:28px}.brand-text strong{font-size:.95rem}.brand-text span{font-size:.68rem}
+ .hero{padding:3rem 0 3.5rem}section{padding:3rem 0}
+ .hero .facts li{font-size:.88rem;padding:.3rem .75rem}
+ .trust-strip .wrap{justify-content:flex-start;gap:.45rem 1rem;font-size:.88rem}
+ .price-card,.card,.path-card{padding:1.25rem}
+}
 </style>
 <link rel="canonical" href="https://resolve-visibility-audit.netlify.app/">
 <meta property="og:type" content="website">
@@ -360,12 +405,13 @@ summary:hover{color:var(--navy-3)}
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">Resolve Enterprises <span>/ Local Visibility Audit</span></a>
+    <a class="brand" href="#top" aria-label="Resolve Enterprises — Local Visibility Audit home"><img src="/assets/resolve-enterprises-header-v2.jpg" alt="Resolve Enterprises logo" width="118" height="34"><span class="brand-text"><strong>Resolve Enterprises</strong><span>Local Visibility Audit</span></span></a>
     <nav aria-label="Main">
       <a href="#what-you-get">What you get</a>
       <a href="#sample">Sample</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="#listing-check">Free check</a>
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" rel="noopener">Get the audit &mdash; $300</a>
     </nav>
@@ -378,8 +424,8 @@ summary:hover{color:var(--navy-3)}
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="wrap">
     <span class="eyebrow">For plumbing and HVAC contractors in Alabama and Tulsa</span>
-    <h1 id="hero-h">Find what is costing your Alabama or Tulsa business <em>calls</em> on Google.</h1>
-    <p class="sub">A $300 review of your Google Business Profile, your reviews and the three competitors ranking above you. You get a 10-page PDF in 48 hours and a 20-minute call to go through it. If you don't find at least three fixes in the audit that are worth more than $300 to you, you get a full refund.</p>
+    <h1 id="hero-h">See why Google sends <em>calls</em> to competitors — and what to fix first.</h1>
+    <p class="sub">For Alabama and Tulsa plumbing &amp; HVAC contractors: a $300, human-checked review of your Google listing, reviews, AI-answer visibility and the three competitors above you — delivered as a 10-page PDF in 48 hours, with a prioritized 30-day fix plan. Find at least three fixes worth more than $300, or get a full refund.</p>
     <div class="ai-note">
       <strong>AI-powered analysis, human-checked</strong>
       <span>We use AI to analyze your listing, reviews and competitors for accuracy &mdash; every finding is checked by a person before it reaches you.</span>
@@ -392,12 +438,13 @@ summary:hover{color:var(--navy-3)}
     </ul>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" rel="noopener">Get the audit &mdash; $300</a>
-      <a class="btn btn-ghost" href="#sample">See a sample</a>
+      <a class="btn btn-ghost" href="#listing-check">Start with the free check</a>
     </div>
     <p class="fine">Next step: click "Get the audit" to pay securely. You don't need to give me any logins, because I work from your public listing. No ranking, revenue or call promises, just a clear list of what to fix first. Not ready to buy? <a href="#listing-check">Request a free 3-point listing check</a>.</p>
   </div>
 </section>
 
+<div class="trust-strip" aria-label="Why trust Resolve Enterprises"><div class="wrap"><span><b>Resolve Enterprises</b> · Jack Jhonson</span><span>No logins needed</span><span>Human-checked findings</span><span>Refund guarantee</span><span>Real reviews only</span></div></div>
 <!-- 2. PROBLEM -->
 <section class="problem" id="problem" aria-labelledby="problem-h">
   <div class="wrap">
@@ -429,7 +476,7 @@ summary:hover{color:var(--navy-3)}
 <section id="what-you-get" aria-labelledby="get-h">
   <div class="wrap">
     <span class="eyebrow">What you get</span>
-    <h2 id="get-h">Eight things you can act on, in one PDF and one call.</h2>
+    <h2 id="get-h">Nine things you can act on, in one PDF and one call.</h2>
     <p class="lead">Everything is based on your public listing and the three businesses ranking above you. You don't need to give me access to anything.</p>
     <ol class="items" style="margin-top:2rem">
       <li>
@@ -463,6 +510,10 @@ summary:hover{color:var(--navy-3)}
       <li>
         <h3>20-minute walkthrough call</h3>
         <p>We go through the PDF together and you ask questions.</p>
+      </li>
+      <li>
+        <h3>Google AI answer check (new)</h3>
+        <p>Three dated searches for your trade and city, with screenshots showing whether Google's AI answer names your business — IN, PARTLY or NOT IN — and what to fix.</p>
       </li>
     </ol>
     <div class="fit">
@@ -512,6 +563,31 @@ summary:hover{color:var(--navy-3)}
   </div>
 </section>
 
+<!-- 4B. AI ANSWER CHECK -->
+<section id="ai-answer-check" aria-labelledby="ai-h">
+  <div class="wrap">
+    <span class="eyebrow">New in the audit</span>
+    <h2 id="ai-h">Does Google's AI answer name your business?</h2>
+    <p class="lead">Google now often answers searches like &ldquo;need a plumber in your city&rdquo; with an AI answer at the top that names a handful of businesses. If yours is not one of them, that customer may never see you.</p>
+    <div class="grid" style="margin-top:2rem">
+      <div class="card">
+        <h3>Three real searches</h3>
+        <p>We search the way a customer would, with your city and state: &ldquo;need a plumber in [City]&rdquo;, &ldquo;emergency plumber [City]&rdquo; and &ldquo;best plumber in [City]&rdquo; — or the HVAC versions for heating and air companies.</p>
+      </div>
+      <div class="card">
+        <h3>Dated proof</h3>
+        <p>For each search we record the date and time and save a screenshot of the AI answer, so you see exactly who Google named that day. Results vary by location and account, so we only claim what was on screen.</p>
+      </div>
+      <div class="card">
+        <h3>IN, PARTLY or NOT IN</h3>
+        <p>Your result is marked clearly: named in all three, named in some, or not named at all — followed by the fixes most likely to help, in priority order.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem">No ranking, revenue or call promises — Google decides who its AI answer names. The check shows where you stand today and what to fix first. It is included in the $300 audit.</p>
+    <p><a class="btn btn-dark" href="/ai-answer-check-sample/">See a sample AI answer check</a></p>
+  </div>
+</section>
+
 <!-- 5. HOW IT WORKS -->
 <section class="how" id="how" aria-labelledby="how-h">
   <div class="wrap">
@@ -527,11 +603,23 @@ summary:hover{color:var(--navy-3)}
   </div>
 </section>
 
+<!-- FREE VS PAID -->
+<section id="choose" aria-labelledby="choose-h" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="eyebrow">Start where you are</span>
+    <h2 id="choose-h">Free check, or the full $300 audit?</h2>
+    <p class="lead">Both use your public listing. No logins, no ranking promises — just a clear next step.</p>
+    <div class="path-grid">
+      <div class="path-card free"><h3>Free 3-point listing check</h3><div class="price">$0</div><ul><li>Reviews &amp; reply rate</li><li>Profile completeness</li><li>Competitor comparison</li><li>Result by email</li></ul><a class="btn btn-dark" href="#listing-check">Request the free check</a></div>
+      <div class="path-card paid"><h3>Local Visibility Audit</h3><div class="price">$300 <small style="font-size:1rem;color:var(--muted)">one-time</small></div><ul><li>10-page PDF in 48 hours</li><li>Google AI answer check with screenshots</li><li>Prioritized 30-day action plan</li><li>20-minute walkthrough · refund guarantee</li></ul><a class="btn btn-primary" href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" rel="noopener">Get the audit &mdash; $300</a></div>
+    </div>
+  </div>
+</section>
 <!-- 6. PRICING -->
 <section id="pricing" aria-labelledby="price-h">
   <div class="wrap">
     <span class="eyebrow">Pricing</span>
-    <h2 id="price-h">Simple, upfront prices.</h2>
+    <h2 id="price-h">One audit. One optional monthly plan. No surprises.</h2>
     <div class="grid g2" style="margin-top:2rem">
       <div class="price-card featured">
         <span class="tag">One-time</span>
@@ -552,6 +640,7 @@ summary:hover{color:var(--navy-3)}
           <li>Comparison with the 3 businesses ranking above you</li>
           <li>Estimated cost of inaction, method shown</li>
           <li>Prioritized 30-day action plan</li>
+          <li>Google AI answer check (new): 3 dated searches with screenshots</li>
         </ul>
         <a class="btn btn-primary" href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" rel="noopener">Get the audit &mdash; $300</a>
       </div>
@@ -574,6 +663,34 @@ summary:hover{color:var(--navy-3)}
       <p><strong>Guarantee:</strong> "If you don't find at least three fixes in this audit worth more than $300 to you, I'll refund it in full."</p>
     </div>
     <p class="price-note">Management is optional and monthly. No ranking, revenue or call-volume results are guaranteed at any price.</p>
+  </div>
+</section>
+
+<!-- CLIENT WORDS / AUDIT CAROUSEL -->
+<section class="client-words" id="client-words" aria-labelledby="client-words-h">
+  <div class="wrap">
+    <span class="eyebrow">Inside the audit</span>
+    <h2 id="client-words-h">What we check for local owners</h2>
+    <div class="new-business">
+      <p>We&rsquo;re new and building our first client results &mdash; the sample audit above shows exactly what you get. Real client words will replace these slides as they come in, with permission.</p>
+    </div>
+    <div class="audit-carousel" aria-label="Five things the audit checks">
+      <div class="audit-track" id="auditTrack">
+        <article class="audit-slide"><span class="num">1 / 5</span><h3>Reviews &amp; replies</h3><p>Are unhappy customers answered, or left sitting where every searcher can see them? We count recent reviews and how many got a reply.</p></article>
+        <article class="audit-slide"><span class="num">2 / 5</span><h3>Profile completeness</h3><p>Categories, hours, services and contact details &mdash; the basics Google and customers use to decide if you look open, real and ready.</p></article>
+        <article class="audit-slide"><span class="num">3 / 5</span><h3>Photos &amp; posts</h3><p>Fresh photos and posts show a business that is active now, not one that stopped updating years ago.</p></article>
+        <article class="audit-slide"><span class="num">4 / 5</span><h3>Competitors above you</h3><p>We compare you with three businesses ranking above you, so you can see the exact gap instead of guessing.</p></article>
+        <article class="audit-slide"><span class="num">5 / 5</span><h3>30-day fix plan</h3><p>Every finding goes into an ordered plan. If you don&rsquo;t find at least three fixes worth more than $300, the audit is refunded in full.</p></article>
+      </div>
+      <div class="audit-controls">
+        <div class="audit-dots" id="auditDots" aria-label="Choose slide"></div>
+        <div class="audit-arrows">
+          <button type="button" id="auditPrev" aria-label="Previous slide">&larr;</button>
+          <button type="button" id="auditNext" aria-label="Next slide">&rarr;</button>
+        </div>
+      </div>
+    </div>
+    <!-- Add one blockquote per real, permissioned client testimonial. Never invent quotes. -->
   </div>
 </section>
 
@@ -658,6 +775,7 @@ summary:hover{color:var(--navy-3)}
         <dt>Business</dt><dd>Resolve Enterprises</dd>
         <dt>Email</dt><dd><a href="mailto:getresolve.store@gmail.com">getresolve.store@gmail.com</a></dd>
         <dt>Phone</dt><dd><a href="tel:+12058597638">(205) 859-7638</a> <span style="font-size:.95rem">(may be answered by an AI assistant that identifies itself as AI)</span></dd>
+        <dt>Mailing address</dt><dd>1401 Doug Baker Blvd, Ste 107 #757, Birmingham, AL 35242</dd>
       </dl>
       <div class="cta-row" style="margin-top:1rem">
         <a class="btn btn-primary" href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" rel="noopener">Get the audit &mdash; $300</a>
@@ -670,7 +788,9 @@ summary:hover{color:var(--navy-3)}
 
 <footer class="site">
   <div class="wrap">
+    <img class="footer-logo" src="/assets/resolve-enterprises-logo-v2.jpg" alt="Resolve Enterprises — Local Visibility Audit logo" width="420" height="119" loading="lazy">
     <p><strong style="color:#fff">Jack Jhonson, Resolve Enterprises</strong><br>
+    1401 Doug Baker Blvd, Ste 107 #757, Birmingham, AL 35242<br>
     <a href="mailto:getresolve.store@gmail.com">getresolve.store@gmail.com</a> &middot; <a href="tel:+12058597638">(205) 859-7638</a></p>
     <p>Parent store: <a href="https://getresolve.store">getresolve.store</a></p>
     <p><strong style="color:#fff">Privacy:</strong> The audit uses publicly available information about your business listing. If you use the free 3-point listing check form, the name, business, city and email you enter are used only to respond to that request about your listing. Contact details you share are used only to deliver the audit, run the check and answer your questions, and are not sold.</p>
@@ -726,6 +846,19 @@ summary:hover{color:var(--navy-3)}
       .then(function(r){if(!r.ok)throw 0;f.reset();st.textContent="Thanks, your details were received.";btn.disabled=false})
       .catch(function(){st.className="form-status err";st.textContent="Sorry, that didn't send. Please email getresolve.store@gmail.com instead.";btn.disabled=false});
   });
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById("auditTrack");if(!track)return;
+  var slides=[].slice.call(track.children),dots=document.getElementById("auditDots"),i=0;
+  slides.forEach(function(_,n){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Slide "+(n+1));b.addEventListener("click",function(){go(n)});dots.appendChild(b)});
+  function paint(){[].slice.call(dots.children).forEach(function(b,n){b.setAttribute("aria-current",n===i?"true":"false")})}
+  function go(n){i=Math.max(0,Math.min(slides.length-1,n));track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:"smooth"});paint()}
+  document.getElementById("auditPrev").addEventListener("click",function(){go(i-1)});
+  document.getElementById("auditNext").addEventListener("click",function(){go(i+1)});
+  track.addEventListener("scroll",function(){var best=0,d=1e9;slides.forEach(function(sl,n){var x=Math.abs(sl.offsetLeft-track.offsetLeft-track.scrollLeft);if(x<d){d=x;best=n}});if(best!==i){i=best;paint()}},{passive:true});
+  paint();
 })();
 </script>
 <p style="text-align:center;padding:16px"><a href="/alabama/">Local Visibility Audit in Alabama</a> &middot; <a href="/tulsa/">Local Visibility Audit in Tulsa</a></p></body>
