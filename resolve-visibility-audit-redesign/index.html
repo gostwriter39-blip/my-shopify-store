@@ -1128,13 +1128,13 @@
           <div class="flex flex-col gap-gutter-sm">
             <span class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm uppercase self-start">
               <span class="w-2 h-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm">Book a Consultation &amp; Contact</span>
+              <span data-design-text-token="label-sm">Contact</span>
             </span>
             <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-light-on-surface text-balance">
               <span data-design-text-token="headline-xl">Find out what your listing is costing you.</span>
             </h2>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              <span data-design-text-token="body-md">Have a question before ordering the $300 audit, or want to book a quick 15-minute intro call? Pick a time slot or send a message directly to Jack Jhonson.</span>
+              <span data-design-text-token="body-md">Have a question before ordering the $300 audit? Send a message below or use the chat window. Jack Jhonson replies within 1 business day.</span>
             </p>
           </div>
           <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
@@ -1155,7 +1155,7 @@
                 <a href="tel:+12058597638" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary hover:underline tabular-nums">
                   <span data-design-text-token="label-lg">(205) 859-7638</span>
                 </a>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">May be answered by an AI assistant that identifies itself as AI</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">May be answered by an AI assistant that identifies itself as AI. We follow up by email.</span>
               </div>
             </div>
             <div class="flex items-start gap-gutter-md">
@@ -1173,36 +1173,13 @@
         </div>
         
         <div class="lg:col-span-7 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
-          <div class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md" role="tablist" aria-label="Consultation or Contact">
-            <button id="tab-consult" type="button" role="tab" aria-selected="true" class="px-gutter-lg py-2.5 rounded-full bg-forest text-on-forest font-label text-label-md transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Book a 15-min Consultation</span>
-            </button>
-            <button id="tab-message" type="button" role="tab" aria-selected="false" class="px-gutter-lg py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
-              <span data-design-text-token="label-md">Send a Contact Message</span>
-            </button>
+          <div class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+            <h3 id="contact-form-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Send a message</h3>
           </div>
           <form class="flex flex-col gap-gutter-md" id="consultation-form" method="POST" name="consultation" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="consultation">
             <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <div id="slot-picker-wrap" class="flex flex-col gap-gutter-sm">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pick a preferred time (Central Time)</span>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
-                <button type="button" data-slot="Tue · 10:00 AM CT" class="slot-btn px-3 py-2.5 rounded-lg border border-forest bg-pastel-mint text-on-pastel-mint font-label text-label-sm text-center">
-                  <span data-design-text-token="label-sm">Tue 10:00 AM</span>
-                </button>
-                <button type="button" data-slot="Wed · 2:00 PM CT" class="slot-btn px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm text-center hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-sm">Wed 2:00 PM</span>
-                </button>
-                <button type="button" data-slot="Thu · 11:30 AM CT" class="slot-btn px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm text-center hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-sm">Thu 11:30 AM</span>
-                </button>
-                <button type="button" data-slot="Fri · 3:00 PM CT" class="slot-btn px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm text-center hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-sm">Fri 3:00 PM</span>
-                </button>
-              </div>
-              <input type="hidden" id="request-type" name="request-type" value="Consultation">
-              <input type="hidden" id="selected-slot" name="slot" value="Tue · 10:00 AM CT">
-            </div>
+            <input type="hidden" id="request-type" name="request-type" value="Contact message">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <label for="consult-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Your name</label>
@@ -1213,29 +1190,25 @@
                 <input id="consult-business" name="business" type="text" required placeholder="e.g. Apex Plumbing — Tulsa, OK" class="rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-3 font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-forest focus:ring-2 focus:ring-forest">
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="grid grid-cols-1 gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <label for="consult-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</label>
                 <input id="consult-email" name="email" type="email" required placeholder="you@yourcompany.com" class="rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-3 font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-forest focus:ring-2 focus:ring-forest">
               </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="consult-phone" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Phone number</label>
-                <input id="consult-phone" name="phone" type="tel" placeholder="(205) 555-0142" class="rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-3 font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-forest focus:ring-2 focus:ring-forest">
-              </div>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <label for="consult-notes" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">What would you like to cover?</label>
+              <label for="consult-notes" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">How can we help?</label>
               <textarea id="consult-notes" name="notes" rows="3" placeholder="Tell us if you&#39;re interested in the $300 Local Visibility Audit, monthly GBP management, or have a question about your listing." class="rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-3 font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-forest focus:ring-2 focus:ring-forest"></textarea>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-2">
               <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-brand-green text-on-brand-green font-label text-label-lg hover:bg-brand-green-hover transition-colors duration-state-change">
-                <span id="consult-submit-label" data-design-text-token="label-lg">Book 15-min consultation</span>
+                <span id="consult-submit-label" data-design-text-token="label-lg">Send message</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </button>
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">No logins or commitment required.</span>
             </div>
             <div id="consult-feedback" role="status" aria-live="polite" class="rounded-lg bg-pastel-mint text-on-pastel-mint p-gutter-md font-body text-body-sm hidden">
-              <span id="consult-feedback-text" data-design-text-token="body-sm">Request received! Jack Jhonson will confirm your consultation time by email shortly.</span>
+              <span id="consult-feedback-text" data-design-text-token="body-sm">Message sent! Jack Jhonson will reply by email within 1 business day.</span>
             </div>
           </form>
         </div>
@@ -1288,7 +1261,7 @@
           AI disclosure: Phone calls may be answered by an AI assistant that identifies itself as AI. Audit findings are estimates and recommendations; no guarantee of search rankings, revenue, or calls is made.
         </p>
         <p data-design-text-token="body-sm" class="font-body text-body-sm">
-          Privacy: Details you enter in the free 3-point listing check or the call-request form are used only to respond to your request and are never sold. The chat window is provided by Tawk.to, which also receives what you type there. Reply &#34;unsubscribe&#34; to opt out of email anytime.
+          Privacy: Details you enter in the free 3-point listing check or the contact form are used only to respond to your request and are never sold. The chat window is provided by Tawk.to, which also receives what you type there. Reply &#34;unsubscribe&#34; to opt out of email anytime.
         </p>
         <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-forest pt-2">
           © Resolve Enterprises. All rights reserved.
@@ -1390,58 +1363,13 @@
           });
         });
       }
-      var tabConsult = document.getElementById("tab-consult");
-      var tabMessage = document.getElementById("tab-message");
-      var slotWrap = document.getElementById("slot-picker-wrap");
-      var submitLabel = document.getElementById("consult-submit-label");
       var consultForm = document.getElementById("consultation-form");
       var consultFeedback = document.getElementById("consult-feedback");
       var consultFeedbackText = document.getElementById("consult-feedback-text");
-      var selectedSlotInput = document.getElementById("selected-slot");
-      var requestTypeInput = document.getElementById("request-type");
-      var slotBtns = document.querySelectorAll(".slot-btn");
-      var activeMode = "consult";
-      function setMode(mode) {
-        activeMode = mode;
-        // A contact message has no time slot, so leave it out of the submission.
-        requestTypeInput.value = mode === "consult" ? "Consultation" : "Contact message";
-        selectedSlotInput.disabled = mode !== "consult";
-        if (mode === "consult") {
-          tabConsult.className = "px-gutter-lg py-2.5 rounded-full bg-forest text-on-forest font-label text-label-md transition-colors duration-state-change";
-          tabMessage.className = "px-gutter-lg py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change";
-          tabConsult.setAttribute("aria-selected", "true");
-          tabMessage.setAttribute("aria-selected", "false");
-          slotWrap.classList.remove("hidden");
-          submitLabel.textContent = "Book 15-min consultation";
-        } else {
-          tabMessage.className = "px-gutter-lg py-2.5 rounded-full bg-forest text-on-forest font-label text-label-md transition-colors duration-state-change";
-          tabConsult.className = "px-gutter-lg py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change";
-          tabMessage.setAttribute("aria-selected", "true");
-          tabConsult.setAttribute("aria-selected", "false");
-          slotWrap.classList.add("hidden");
-          submitLabel.textContent = "Send message to Jack";
-        }
-      }
-      if (tabConsult && tabMessage) {
-        tabConsult.addEventListener("click", function () { setMode("consult"); });
-        tabMessage.addEventListener("click", function () { setMode("message"); });
-      }
-      slotBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          slotBtns.forEach(function (b) {
-            b.className = "slot-btn px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm text-center hover:bg-light-surface-container-low";
-          });
-          btn.className = "slot-btn px-3 py-2.5 rounded-lg border border-forest bg-pastel-mint text-on-pastel-mint font-label text-label-sm text-center";
-          if (selectedSlotInput) selectedSlotInput.value = btn.getAttribute("data-slot");
-        });
-      });
       if (consultForm && consultFeedback) {
         consultForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var slotText = selectedSlotInput ? selectedSlotInput.value : "";
-          var successText = activeMode === "consult"
-            ? "Consultation requested for " + slotText + "! Jack Jhonson will confirm by email shortly."
-            : "Message sent! Jack Jhonson will reply by email within 1 business day.";
+          var successText = "Message sent! Jack Jhonson will reply by email within 1 business day.";
           function showConsultFeedback(text, isError) {
             consultFeedbackText.textContent = text;
             consultFeedback.classList.toggle("bg-pastel-mint", !isError);
