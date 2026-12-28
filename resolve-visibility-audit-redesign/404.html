@@ -14,8 +14,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.v6.js" defer></script>
 </head>
 <body id="top" class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-forest focus:px-4 focus:py-2 focus:font-label focus:text-label-md focus:text-on-forest">Skip to main content</a>
 <div class="bg-pastel-mint border-b border-light-outline-variant py-2.5 px-gutter-md">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-gutter-md text-center">
       <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-brand-green text-on-brand-green font-label text-label-sm uppercase">
@@ -70,7 +72,7 @@
 
       
       <div class="flex items-center gap-1.5 sm:gap-gutter-sm shrink-0">
-        <a href="/#free-check" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <a href="/free-listing-check/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
           <span data-design-text-token="label-md">Free 3-Point Check</span>
         </a>
         <a href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-2.5 min-[400px]:px-3 sm:px-gutter-lg py-2 sm:py-2.5 rounded-full bg-brand-green text-on-brand-green font-label text-label-md hover:bg-brand-green-hover transition-colors duration-state-change whitespace-nowrap">
@@ -104,7 +106,7 @@
           <span data-design-text-token="label-lg">Contact</span>
         </a>
         <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
-          <a href="/#free-check" class="mobile-nav-link inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md">
+          <a href="/free-listing-check/" class="mobile-nav-link inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md">
             <span data-design-text-token="label-md">Free 3-Point Check</span>
           </a>
           <a href="https://buy.stripe.com/3cI28r19CaXe6p2cwzejK00" target="_blank" rel="noopener noreferrer" class="mobile-nav-link inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-brand-green text-on-brand-green font-label text-label-md">
@@ -154,6 +156,7 @@
           <a href="/#sample" class="font-body text-body-sm text-forest-muted hover:text-on-forest"><span data-design-text-token="body-sm">Sample Audit Preview</span></a>
           <a href="/#ai-check" class="font-body text-body-sm text-forest-muted hover:text-on-forest"><span data-design-text-token="body-sm">Google AI Answer Check</span></a>
           <a href="/#pricing" class="font-body text-body-sm text-forest-muted hover:text-on-forest"><span data-design-text-token="body-sm">Pricing &amp; Guarantee</span></a>
+          <a href="/free-listing-check/" class="font-body text-body-sm text-forest-muted hover:text-on-forest"><span>Free 3-Point Listing Check</span></a>
         </div>
 
         
@@ -171,7 +174,7 @@
           AI disclosure: Phone calls may be answered by an AI assistant that identifies itself as AI. Audit findings are estimates and recommendations; no guarantee of search rankings, revenue, or calls is made.
         </p>
         <p data-design-text-token="body-sm" class="font-body text-body-sm">
-          Privacy: Details you enter in the free 3-point listing check or the contact form are used only to respond to your request and are never sold. The chat window is provided by Tawk.to, which also receives what you type there. Reply &#34;unsubscribe&#34; to opt out of email anytime.
+          Privacy: Details you enter in the free 3-point listing check or the contact form, plus the page and site you came from, are used to answer your request, to follow up by email about it a small number of times, and to see which pages bring requests. They are never sold. The chat window is provided by Tawk.to, which also receives what you type there. Reply &#34;unsubscribe&#34; to opt out of email anytime; every opt-out is permanent. <a href="/privacy/" class="underline underline-offset-4 hover:text-on-forest">Privacy details</a> · <a href="/terms-and-refund/" class="underline underline-offset-4 hover:text-on-forest">Terms and refund policy</a>.
         </p>
         <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-forest pt-2">
           © Resolve Enterprises. All rights reserved.

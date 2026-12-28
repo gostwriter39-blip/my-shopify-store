@@ -128,7 +128,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 {
   const cfg = globalThis.tailwind.config;
-  cfg.content = ['../resolve-visibility-audit-redesign/**/*.html'];
+  cfg.content = ['../resolve-visibility-audit-redesign/**/*.html', '../resolve-visibility-audit-redesign/assets/*.js'];
   cfg.plugins = [require('@tailwindcss/forms'), require('@tailwindcss/container-queries')];
   module.exports = cfg;
 }

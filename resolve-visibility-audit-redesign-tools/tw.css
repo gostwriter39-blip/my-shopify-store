@@ -6,7 +6,8 @@
   .material-symbols-outlined,.material-symbols-rounded,.material-symbols-sharp,.material-icons{
     font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;letter-spacing:normal;text-transform:none;word-wrap:normal;
     -webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;
-    display:inline-block;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
+    display:inline-block;flex-shrink:0;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
 }
 @tailwind utilities;
 [hidden]{display:none !important}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto !important}}
