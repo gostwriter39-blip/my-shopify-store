@@ -1,0 +1,11 @@
+{
+  "name": { "value": "Example Plumbing Co.", "source": "fictional sample" },
+  "trade": { "value": "plumbing", "source": "fictional sample" },
+  "city": { "value": "Birmingham", "source": "fictional sample" },
+  "state": { "value": "AL", "source": "fictional sample" },
+  "phone": { "value": "(205) 555-0142", "source": "fictional sample" },
+  "services": { "value": ["Leak repair", "Drain cleaning", "Water heaters"], "source": "fictional sample" },
+  "area": { "value": ["Birmingham", "Hoover", "Homewood"], "source": "fictional sample" },
+  "hours": { "value": ["Mon to Fri, 7 am to 5 pm"], "source": "fictional sample" },
+  "theme": "pine"
+}

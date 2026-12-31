@@ -1,0 +1,7 @@
+work/
+clients/*
+!clients/example.json
+do-not-contact.csv
+node_modules/
+.netlify/
+.env
