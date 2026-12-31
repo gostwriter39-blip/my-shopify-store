@@ -35,7 +35,7 @@ node tools/smoke.mjs https://<the draft address it prints>
 The deploy output must list one function, `site-check`. Every smoke line must say `ok`.
 
 ## Check the draft by hand, at phone size
-- [ ] Checker: `wikipedia.org` opens, a made-up address doesn't, and `expired.badssl.com` gives a security warning.
+- [ ] Checker: `github.com` opens, a made-up address doesn't, and `expired.badssl.com` gives a security warning.
 - [ ] Page builder: type a name, change the trade, then scan the QR code with a real phone.
 - [ ] Every "Get back online" and care plan button goes where it should. Don't pay.
 - [ ] The $300 audit button still opens its Stripe page.

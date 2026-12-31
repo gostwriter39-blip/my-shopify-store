@@ -41,7 +41,7 @@ Read CLAUDE.md and START-HERE.md in this folder, then add this service to my liv
 7. From resolve-site, link to Netlify project resolve-visibility-audit
    (id fe41be70-97cd-42c6-b149-aec47885522d) and run a DRAFT deploy with the Netlify CLI.
    Don't use --prod. Don't use zip drag and drop, because the checker needs its function.
-8. On the draft, test at phone size: the checker with wikipedia.org, with a made-up address
+8. On the draft, test at phone size: the checker with github.com, with a made-up address
    that doesn't exist, and with expired.badssl.com; the page builder; the QR code
    with a real phone camera; the full-screen preview; every buy button; and the old audit button, both old forms and the chat.
    Send one test entry through each new form and confirm it shows in Netlify Forms.
