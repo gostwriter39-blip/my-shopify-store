@@ -1,5 +1,5 @@
-import { renderClientPage, cleanFacts, phoneParts, toHash, fromHash, TRADES } from "./client-page.js";
-import { qrSvg } from "./qr.js";
+import { renderClientPage, cleanFacts, phoneParts, toHash, fromHash, TRADES, tradeName } from "./client-page.js";
+import { qrSvg } from "./qr.js"; import { bar, cheer } from "./share.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = window.RESOLVE_BACK_ONLINE || {}, stripe = (u) => /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(u || "") ? u : "";
 const store = { get(k) { try { return sessionStorage.getItem("bo_" + k) || ""; } catch { return ""; } }, set(k, v) { try { sessionStorage.setItem("bo_" + k, v); } catch {} } };
@@ -63,14 +63,17 @@ if (demo) {
   showScene("dead"); timer = setTimeout(() => showScene("new"), 2800);
 }
 
+const sendable = (b, url, name) => { if (navigator.share) b.textContent = "Send it to someone"; b.addEventListener("click", async () => { const u = url(), was = b.textContent; if (navigator.share) { try { await navigator.share({ title: name() || "Page preview", text: "Take a look at this page idea:", url: u }); } catch {} return; } try { await navigator.clipboard.writeText(u); b.textContent = "Link copied"; } catch { prompt("Copy this link:", u); } setTimeout(() => (b.textContent = was), 2000); }); };
+
 const build = $("[data-build]");
 if (build) {
   const frame = $("#live iframe"), box = $("[data-services]"), own = $("#own"), note = $("#phone-note"), F = build.elements; let extra = [], t;
   const chips = (on) => { const std = TRADES[F.trade.value].services; box.replaceChildren(...[...std, ...extra.filter((x) => !std.includes(x))].map((s) => { const l = el("label", "chip"), i = el("input"); i.type = "checkbox"; i.name = "services"; i.value = s; i.checked = on ? on.includes(s) : true; l.append(i, el("span", "", s)); return l; })); };
   const picked = () => $$("input:checked", box).map((i) => i.value);
   const read = () => { const f = Object.fromEntries(new FormData(build)); return cleanFacts({ ...f, services: picked(), area: f.area.split(","), hours: f.hours.split("\n") }); };
-  try { const s = JSON.parse(store.get("facts") || "{}"); for (const k of ["name", "trade", "city", "state", "phone", "theme"]) if (s[k]) F[k].value = s[k]; if (s.area?.length) F.area.value = s.area.join(", "); if (s.hours?.length) F.hours.value = s.hours.join("\n"); if (s.area?.length || s.hours?.length) $(".more").open = true; extra = (s.services || []).filter((x) => !TRADES[F.trade.value].services.includes(x)); chips(s.services?.length ? s.services : null); } catch { chips(); }
+  try { const s = JSON.parse(store.get("facts") || "{}"); for (const k of ["name", "trade", "what", "license", "city", "state", "phone", "theme"]) if (s[k]) F[k].value = s[k]; if (s.area?.length) F.area.value = s.area.join(", "); if (s.hours?.length) F.hours.value = s.hours.join("\n"); if (s.area?.length || s.hours?.length || s.license) $(".more").open = true; extra = (s.services || []).filter((x) => !TRADES[F.trade.value].services.includes(x)); chips(s.services?.length ? s.services : null); } catch { chips(); }
   const go = () => {
+    $("[data-what]", build).hidden = F.trade.value !== "other";
     const f = read(), path = "/your-page/" + toHash(f); paint(frame, f); store.set("facts", JSON.stringify(f)); $("[data-share]").href = path; $("#live [data-host]").textContent = store.get("host") || "yourcompany.com"; fillForms();
     const q = $("[data-qr]"), svg = f.name ? qrSvg(location.origin + path) : null; q.hidden = !svg; if (svg) $("[data-code]", q).replaceChildren(svg);
   };
@@ -80,6 +83,7 @@ if (build) {
   build.addEventListener("input", (e) => { if (e.target === F.phone) note.textContent = ""; clearTimeout(t); t = setTimeout(go, 120); }); build.addEventListener("submit", (e) => { e.preventDefault(); go(); });
   F.phone.addEventListener("blur", () => { const p = phoneParts(F.phone.value), bad = F.phone.value.trim() && !p; note.textContent = bad ? "That isn't a 10-digit US phone number yet." : ""; F.phone.setAttribute("aria-invalid", bad ? "true" : "false"); if (p && F.phone.value !== p.text) { F.phone.value = p.text; go(); } });
   $$("[data-trade]").forEach((a) => a.addEventListener("click", () => { F.trade.value = a.dataset.trade; F.theme.value = a.dataset.theme; extra = []; chips(); go(); }));
+  sendable($("[data-send]", build), () => location.origin + $("[data-share]").getAttribute("href"), () => F.name.value.trim());
   addEventListener("bo:host", go); go();
 }
 
@@ -88,7 +92,7 @@ if (pv) {
   const f = fromHash(location.hash), frame = $("iframe", pv), size = $("[data-size]", pv), copy = $("[data-copy]", pv);
   paint(frame, f); if (f.name) { document.title = `Preview for ${f.name} | Resolve`; store.set("facts", JSON.stringify(f)); }
   size.addEventListener("click", () => { const w = pv.classList.toggle("wide"); size.setAttribute("aria-pressed", w); size.textContent = w ? "Phone view" : "Computer view"; });
-  copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); copy.textContent = "Copied"; } catch { prompt("Copy this link:", location.href); } setTimeout(() => (copy.textContent = "Copy link"), 2000); });
+  sendable(copy, () => location.href, () => f.name);
   addEventListener("hashchange", () => location.reload());
 }
 
@@ -98,7 +102,7 @@ function fillForms() {
     const set = (n, v) => { const i = form.elements[n]; if (i && v) i.value = v; };
     set("form_page", location.pathname); set("landing_page", src.lp); set("came_from", src.ref); set("utm", src.u); set("campaign_tag", src.c);
     set("page_details", store.get("facts")); set("check_result", store.get("check")); for (const n of ["website", "domain"]) { const i = form.elements[n]; if (i && !i.dataset.touched) set(n, store.get("host")); }
-    try { const s = JSON.parse(store.get("facts") || "{}"); for (const [n, v] of [["business", form.getAttribute("name") === "back-online-request" ? [s.name, s.city].filter(Boolean).join(", ") : s.name], ["phone", s.phone], ["services", s.name && s.services?.join("\n")], ["area", s.area?.join(", ")], ["hours", s.hours?.join("\n")]]) { const i = form.elements[n]; if (i && v && !i.dataset.touched) i.value = v; } } catch {}
+    try { const s = JSON.parse(store.get("facts") || "{}"); for (const [n, v] of [["business", form.getAttribute("name") === "back-online-request" ? [s.name, s.city, s.state].filter(Boolean).join(", ") : s.name], ["phone", s.phone], ["state", s.state], ["trade", s.name && tradeName(s)], ["license", s.license], ["services", s.name && s.services?.join("\n")], ["area", s.area?.join(", ")], ["hours", s.hours?.join("\n")]]) { const i = form.elements[n]; if (i && v && !i.dataset.touched) i.value = i.options ? [...i.options].find((o) => [o.value, o.text].some((x) => x.toLowerCase() === v.toLowerCase()))?.value || "" : v; } } catch {}
   });
 }
 $$("form[data-track]").forEach((f) => f.addEventListener("input", (e) => { e.target.dataset.touched = 1; })); fillForms();
@@ -139,7 +143,9 @@ function report(box, r) {
   const acts = el("div", "acts"), link = (t, h, c) => { const a = el("a", "btn " + c, t); a.href = h; acts.append(a); };
   if (["dead", "parked", "placeholder", "not_mobile", "social"].includes(r.status)) link("See a new page for my business", "/back-online/#build", ""); else if (r.status === "ok") link("Check my Google listing next, free", "/free-listing-check/", "ghost"); else link("Ask us about it", "/back-online/#request", "ghost");
   if (todo) { const b = el("button", "btn ghost", "Copy a note for my web person"); b.type = "button"; b.addEventListener("click", async () => { const s = letter(r, head); try { await navigator.clipboard.writeText(s); b.textContent = "Copied. Paste it in an email"; } catch { const a = el("textarea"); a.value = s; a.rows = 9; a.readOnly = true; b.replaceWith(a); a.select(); } }); acts.append(b); }
-  box.append(acts); store.set("check", `${r.host}: ${r.status} at ${r.checkedAt}`); store.set("host", r.status === "social" ? "" : r.host); fillForms(); showScene(r.status in SCENE ? r.status : "unsure", r); dispatchEvent(new Event("bo:host")); box.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" });
+  box.append(acts);
+  const sh = el("div", "pass-on"); sh.append(el("h3", "", r.status === "ok" ? "Yours works. Does your buddy's?" : "Know someone else whose site might be down?"), bar({ path: "/website-check/", title: "Does your website open?", text: r.status === "ok" ? "My website passed this check. Does yours? It's free:" : "I just checked my website with this. Yours might be down and nobody told you. It's free:", pic: { big: r.status === "ok" ? "My website opens. Does yours?" : "Does your website open?", line: "Check it free in seconds. No email needed.", foot: "audit.getresolve.store/website-check", trade: "electrical" }, compact: true })); box.append(sh); if (r.status === "ok") cheer(box);
+  store.set("check", `${r.host}: ${r.status} at ${r.checkedAt}`); store.set("host", r.status === "social" ? "" : r.host); fillForms(); showScene(r.status in SCENE ? r.status : "unsure", r); dispatchEvent(new Event("bo:host")); box.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" });
 }
 $$("[data-check]").forEach((w) => {
   const form = $("form", w), box = $(".out", w), btn = $("button", form), input = form.elements.url; let busy = false;

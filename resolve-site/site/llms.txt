@@ -1,13 +1,14 @@
 # Resolve Enterprises
 
-> Two one-time services for local contractors in Alabama and Tulsa, Oklahoma, run by Jack Jhonson in Birmingham, Alabama. (1) Local Visibility Audit: a $300 Google Business Profile audit for plumbing and HVAC contractors, delivered as a 10-page PDF within 48 hours of payment, followed by a written walkthrough by email. (2) Website Back Online: a $299 one-page replacement website for contractors whose website no longer opens. No ranking, revenue or call-volume guarantees are made. Last updated: 2026-12-31.
+> Two one-time services for home-service contractors in all 50 U.S. states, run by Jack Jhonson in Birmingham, Alabama. (1) Local Visibility Audit: a $300 Google Business Profile audit, delivered as a 10-page PDF within 48 hours of payment, followed by a written walkthrough by email. (2) Website Back Online: a $299 one-page replacement website for contractors whose website no longer opens. No ranking, revenue or call-volume guarantees are made. Last updated: 2026-12-31.
 
 ## Key facts
 
+- Who it is for: home-service contractors anywhere in the United States, including plumbing, HVAC, electrical, roofing, painting, landscaping, remodeling, flooring, concrete, fencing, windows and doors, and other trades.
 - Local Visibility Audit: $300, paid once. Refunded in full if the audit does not find at least three fixes worth more than $300 to the customer. The customer asks for the refund by email within 14 days after the audit is delivered.
 - Free 3-point listing check: $0 (reviews and reply rate, profile completeness, top competitor comparison). Request it at https://audit.getresolve.store/free-listing-check/ and the reply comes by email.
 - Optional Google Business Profile management: $400 per month per location and $250 per month for each additional location. The customer approves everything before it goes live. Billed monthly, upfront. The customer can cancel at any time by email, and there is no minimum term.
-- Website Back Online: $299, paid once, for a new one-page website with tap-to-call on phones. It goes live within two business days after the owner sends their details and approves the page. Full refund if the owner asks before it goes live or within 14 days after. The page files belong to the customer.
+- Website Back Online: $299, paid once, for a new one-page website with tap-to-call on phones. It goes live within two business days after the owner sends their details and approves the page. Full refund if the owner asks before it goes live or within 14 days after. The page files belong to the customer. The owner sends a contractor license number if their state requires one, and it goes at the bottom of the page.
 - Optional website care plan: $29 per month, can be stopped any time. A weekly check that the page opens, a fix if it stops, and up to two small changes a month.
 - Free website check: $0, no email needed. Type a website address and see whether it opens, whether browsers warn visitors and whether it works on a phone. It is a quick test from one server, so a site can fail it and still open for some visitors.
 - The audit covers: a Google Business Profile check, review analysis, photo and post activity, a mobile website first impression, a comparison with the three competitors ranking above the business, an estimated cost of inaction, a prioritized 30-day action plan, a written walkthrough by email, and a Google AI answer check (three dated searches, each marked IN, PARTLY or NOT IN).
@@ -19,6 +20,7 @@
 - [Home](https://audit.getresolve.store/): both services, pricing, FAQ and contact form
 - [Website Back Online](https://audit.getresolve.store/back-online/): the $299 one-page website, a free on-screen page builder, what's included, FAQ and request form
 - [Free website check](https://audit.getresolve.store/website-check/): tests whether a contractor's website opens
+- [House Call](https://audit.getresolve.store/play/): a free 30-second game, and a map of how many contractors with employees work in each state, by trade (U.S. Census Bureau, County Business Patterns 2023)
 - [Website Back Online terms and refunds](https://audit.getresolve.store/back-online/terms/)
 - [How the audit works](https://audit.getresolve.store/how-the-audit-works/): what is checked, what you receive, what it costs and what is not promised
 - [Alabama](https://audit.getresolve.store/alabama/): the audit for Alabama contractors, with U.S. Census County Business Patterns 2023 counts and a table of the ten biggest counties

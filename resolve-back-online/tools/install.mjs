@@ -15,7 +15,7 @@ const notes = [], toml = join(pub, "netlify.toml");
 if (existsSync(join(pub, "netlify"))) notes.push("Your site folder has its own netlify/ folder. Move any functions in it to " + join(to, "netlify/functions") + " so they aren't published as plain files.");
 if (existsSync(toml)) { writeFileSync(join(to, "netlify.toml"), readFileSync(toml)); rmSync(toml); notes.push('netlify.toml moved to the top folder. In its [build] section set publish = "site" and functions = "netlify/functions".'); }
 else writeFileSync(join(to, "netlify.toml"), '[build]\n  publish = "site"\n  functions = "netlify/functions"\n');
-const map = join(pub, "sitemap.xml"), urls = ["/back-online/", "/website-check/", "/back-online/terms/"];
+const map = join(pub, "sitemap.xml"), urls = ["/back-online/", "/website-check/", "/play/", "/back-online/terms/"];
 if (existsSync(map)) { let x = readFileSync(map, "utf8"); if (x.includes("</urlset>")) { x = x.replace("</urlset>", urls.filter((u) => !x.includes("https://audit.getresolve.store" + u + "<")).map((u) => `  <url><loc>https://audit.getresolve.store${u}</loc></url>\n`).join("") + "</urlset>"); writeFileSync(map, x); } else notes.push("Add " + urls.join(", ") + " to your sitemap by hand."); } else notes.push("No sitemap.xml found, so none was updated.");
 const heads = [join(pub, "_headers"), join(to, "netlify.toml")].filter(existsSync).map((f) => readFileSync(f, "utf8")).join("\n");
 if (/x-frame-options:?\s*=?\s*"?deny/i.test(heads)) notes.push("X-Frame-Options is DENY. The phone previews don't need it changed, but check that they show.");

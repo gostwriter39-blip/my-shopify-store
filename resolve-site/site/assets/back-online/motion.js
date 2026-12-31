@@ -43,8 +43,11 @@
     live(demo, () => { if (!mine) timer = setInterval(() => { const i = tabs.findIndex((b) => b.getAttribute("aria-pressed") === "true"); tabs[(i + 1) % tabs.length].click(); }, 3200); }, stop);
   }
 
+  // a word that takes turns: <span data-swap="plumber,roofer,painter">plumber</span>
+  $$("[data-swap]").forEach((n) => { const w = n.dataset.swap.split(","); let i = 0, timer; live(n, () => { timer = setInterval(() => { i = (i + 1) % w.length; n.textContent = w[i]; n.classList.remove("swap-in"); void n.offsetWidth; n.classList.add("swap-in"); }, 2200); }, () => clearInterval(timer)); });
+
   // sections glide in the first time they're reached
-  const items = $$("main section h2, main section article, main section details, .steps li, .tile, .look>div, .sheet, .side>div, #sample .grid>div>div").filter((e) => !e.closest("form,[data-build],.out,[data-mo-phone]") && !e.parentElement.closest("article") && e.getBoundingClientRect().top > innerHeight);
+  const items = $$("main section h2, main section article, main section details, .steps li, .tile, .look>div, .sheet, .side>div, #sample .grid>div>div").filter((e) => !e.closest("form,[data-build],.out,[data-mo-phone],[data-game],[data-map]") && !e.parentElement.closest("article") && e.getBoundingClientRect().top > innerHeight);
   const seen = new IntersectionObserver((es) => { let n = 0; es.forEach((e) => { if (!e.isIntersecting) return; const x = e.target; seen.unobserve(x); x.style.setProperty("--mo-d", Math.min(n++, 5) * .08 + "s"); x.classList.add("mo-on"); if (/^\d\/10$/.test(x.dataset.n || "")) count(x); setTimeout(() => x.classList.remove("mo-in", "mo-on"), 1500); }); }, { rootMargin: "100000px 0px -8% 0px" });
   const count = (x) => { const el = $(".tabular-nums", x), to = parseInt(x.dataset.n), t0 = performance.now(); const f = (t) => { const p = Math.min((t - t0) / 1100, 1); el.textContent = Math.round(to * (1 - (1 - p) ** 3)) + "/10"; if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   if (!still) items.forEach((x) => { const n = x.closest("#sample") && $(".tabular-nums", x); if (n) x.dataset.n = n.textContent.trim(); x.classList.add("mo-in"); seen.observe(x); });

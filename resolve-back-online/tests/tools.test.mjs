@@ -24,7 +24,15 @@ test("photos need a description, a safe name and a real file", () => {
   for (const bad of [[{ file: "job-1.jpg" }], [{ file: "../a.json", alt: "x" }], [{ file: "gone.jpg", alt: "x" }], "job-1.jpg"]) assert.equal(go(bad).code, 1);
 });
 test("contact card can't be broken by odd names", () => { const c = contactCard({ name: "A;B, C\nTEL:911", phone: "2055550142", city: "Hoover" }); assert.ok(c.includes("FN:A\\;B\\, C TEL:911\r\n") && c.includes("+12055550142")); assert.equal(c.match(/^TEL/gm).length, 1); });
-test("every trade has its own drawing and advice", () => { const seen = new Set(Object.keys(TRADES).map((trade) => renderClientPage({ trade }).match(/<svg class="house"[\s\S]*?<\/svg>/)[0])); assert.equal(seen.size, 6); for (const t of Object.values(TRADES)) assert.equal(t.tips.length, 3); });
+test("every trade has its own drawing and advice", () => { const seen = new Set(Object.keys(TRADES).map((trade) => renderClientPage({ trade }).match(/<svg class="house"[\s\S]*?<\/svg>/)[0])); assert.equal(seen.size, Object.keys(TRADES).length); for (const t of Object.values(TRADES)) assert.equal(t.tips.length, 3); });
+test("a trade that isn't listed and a license number reach the page safely", () => {
+  const f = cleanFacts({ name: "A", trade: "other", what: "Garage <b>doors", license: "CA #12<i>", city: "Fresno", state: "CA" }), h = renderClientPage(fromHash(toHash(f)));
+  assert.ok(h.includes("<h1>Garage &lt;b&gt;doors in Fresno, CA</h1>") && h.includes("License CA #12&lt;i&gt;")); assert.equal(cleanFacts({ trade: "hvac", what: "x" }).what, ""); assert.ok(!renderClientPage({ name: "A" }).includes("License"));
+});
+test("the state map has every state once, with a number for every trade", async () => {
+  const s = readFileSync("site/assets/back-online/map.js", "utf8"), rows = s.match(/fromEntries\("([^"]+)"/)[1].split(";").map((r) => r.split(" ")), grid = s.match(/const GRID = (\[[^\]]+\])/)[1].match(/[A-Z]{2}/g);
+  assert.equal(rows.length, 51); assert.deepEqual(rows.map((r) => r[0]).sort(), [...grid].sort()); assert.ok(rows.every((r) => r.length === 15 && r.slice(1).every((n) => /^\d+$/.test(n)))); assert.equal(rows.find((r) => r[0] === "AL")[1], "1647");
+});
 test("towns and hours survive a preview link", () => { const f = cleanFacts({ name: "A", area: ["Hoover", "Pell City"], hours: ["Mon, 7 am | noon"] }), b = fromHash(toHash(f)); assert.deepEqual(b.area, f.area); assert.deepEqual(b.hours, ["Mon, 7 am / noon"]); });
 // These patterns were read back by a separate QR decoder when they were recorded.
 test("QR codes haven't changed since they were last scanned", () => { const h = (s) => createHash("sha256").update(qrMatrix(s).map((r) => r.map(Number).join("")).join("\n")).digest("hex").slice(0, 16); assert.deepEqual([h("https://audit.getresolve.store/"), h("https://audit.getresolve.store/your-page/#" + "x".repeat(400))], ["16aea1d06e17200c", "65d85c945bbcab34"]); assert.equal(qrMatrix("x".repeat(900)), null); });

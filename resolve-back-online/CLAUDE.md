@@ -34,7 +34,8 @@ Adds a $299 website service to audit.getresolve.store. Read START-HERE.md for th
 - Each trade's services, drawing (`LIT`) and "Before you call" tips are at the top of that file. The tips are general advice, so the owner must approve them along with the rest of the page.
 - `site/assets/back-online/qr.js` makes the QR code in the browser. Don't swap it for a QR website, because that would send a private preview link to a stranger.
 - `site/assets/back-online/bo.js` holds the words people see after a check (`V`), the phone drawings (`SCENE`) and the do-it-yourself steps (`TRY`).
-- `site/assets/back-online/config.js` holds the two Stripe links.
+- `site/assets/back-online/config.js` holds the two Stripe links and the social page addresses. Paste a Facebook, Instagram or X address there and a "Follow us" link appears in every footer. `shareOnX: true` adds an X share button.
+- `share.js` makes the share buttons, the Instagram picture and the confetti. `game.js` is House Call. `map.js` is the state map, with its Census numbers inside. `fun.css` styles all three. None of them load anything from another website.
 - `netlify/functions/site-check/` opens addresses that strangers type. Keep the private-address block, the pinned address, the size and time limits, and the rate limit.
 
 ## Hosting client sites
