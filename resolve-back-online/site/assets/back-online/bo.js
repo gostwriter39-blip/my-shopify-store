@@ -5,15 +5,24 @@ const cfg = window.RESOLVE_BACK_ONLINE || {}, stripe = (u) => /^https:\/\/buy\.s
 const store = { get(k) { try { return sessionStorage.getItem("bo_" + k) || ""; } catch { return ""; } }, set(k, v) { try { sessionStorage.setItem("bo_" + k, v); } catch {} } };
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
 
-// ---------- where a visitor came from, same fields as the other forms ----------
-if (!store.get("land")) { store.set("land", location.pathname); store.set("ref", document.referrer ? new URL(document.referrer).hostname : "direct"); store.set("utm", new URLSearchParams([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"))).toString()); }
+// ---------- where a visitor came from ----------
+// Same record, rules and field formats as assets/site.v6.js on the audit pages, so one visit keeps one source across the whole site.
+const tidy = (v, dot) => String(v ?? "").toLowerCase().replace(dot ? /[^a-z0-9_.-]+/g : /[^a-z0-9_-]+/g, "-").replace(/-{2,}/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+const src = (() => {
+  const q = new URLSearchParams(location.search), utm = ["source", "medium", "campaign", "term", "content"].map((k) => [k, tidy(q.get("utm_" + k), true)]).filter(([, v]) => v).map((x) => x.join("=")).join(";");
+  let ref = "direct", old = null; try { const h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (h && h !== location.hostname.replace(/^www\./, "")) ref = h.slice(0, 60); } catch {}
+  const now = { lp: location.pathname.toLowerCase().replace(/index\.html$/, "").slice(0, 80) || "/", ref, c: tidy(q.get("c")) || tidy(q.get("utm_campaign")), u: utm };
+  try { old = JSON.parse(sessionStorage.getItem("rv_src") || "null"); } catch {}
+  if (old?.lp && !((now.c || now.u) && !(old.c || old.u))) return old;
+  try { sessionStorage.setItem("rv_src", JSON.stringify(now)); } catch {} return now;
+})();
 
 // ---------- pay buttons ----------
-const tag = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-function wirePay(name) {
-  const ref = `bo_${tag(name || store.get("land") || "page")}_ref-${tag(store.get("ref") || "direct")}`.slice(0, 190);
-  if (stripe(cfg.payLink)) { $$("[data-pay]").forEach((a) => { a.href = `${cfg.payLink}?client_reference_id=${encodeURIComponent(ref)}`; }); $$("[data-nopay]").forEach((n) => n.remove()); }
-  if (stripe(cfg.careLink)) $$("[data-care]").forEach((a) => { a.href = cfg.careLink; });
+// The reference names the page and campaign only. What someone typed in the builder never goes to Stripe.
+function wirePay() {
+  const ref = `bo-${tidy(src.lp) || "home"}_ref-${tidy(src.ref)}${src.c ? "_c-" + tidy(src.c) : ""}`.slice(0, 180), add = (u) => `${u}?client_reference_id=${encodeURIComponent(ref)}`;
+  if (stripe(cfg.payLink)) { $$("[data-pay]").forEach((a) => { a.href = add(cfg.payLink); }); $$("[data-nopay]").forEach((n) => n.remove()); }
+  if (stripe(cfg.careLink)) $$("[data-care]").forEach((a) => { a.href = add(cfg.careLink); });
 }
 wirePay();
 
@@ -62,7 +71,7 @@ if (build) {
   const read = () => { const f = Object.fromEntries(new FormData(build)); return cleanFacts({ ...f, services: picked(), area: f.area.split(","), hours: f.hours.split("\n") }); };
   try { const s = JSON.parse(store.get("facts") || "{}"); for (const k of ["name", "trade", "city", "state", "phone", "theme"]) if (s[k]) F[k].value = s[k]; if (s.area?.length) F.area.value = s.area.join(", "); if (s.hours?.length) F.hours.value = s.hours.join("\n"); if (s.area?.length || s.hours?.length) $(".more").open = true; extra = (s.services || []).filter((x) => !TRADES[F.trade.value].services.includes(x)); chips(s.services?.length ? s.services : null); } catch { chips(); }
   const go = () => {
-    const f = read(), path = "/your-page/" + toHash(f); paint(frame, f); store.set("facts", JSON.stringify(f)); $("[data-share]").href = path; $("#live [data-host]").textContent = store.get("host") || "yourcompany.com"; fillForms(); wirePay(f.name);
+    const f = read(), path = "/your-page/" + toHash(f); paint(frame, f); store.set("facts", JSON.stringify(f)); $("[data-share]").href = path; $("#live [data-host]").textContent = store.get("host") || "yourcompany.com"; fillForms();
     const q = $("[data-qr]"), svg = f.name ? qrSvg(location.origin + path) : null; q.hidden = !svg; if (svg) $("[data-code]", q).replaceChildren(svg);
   };
   const add = () => { const s = own.value.trim().slice(0, 40), on = picked(); if (!s) return; if (on.length >= 8 && !on.includes(s)) { own.value = ""; own.placeholder = "Eight is the most. Untick one first."; return; } if (!extra.includes(s)) extra.push(s); own.value = ""; own.placeholder = "Add another service"; chips([...on, s]); go(); };
@@ -77,7 +86,7 @@ if (build) {
 const pv = $("[data-preview]");
 if (pv) {
   const f = fromHash(location.hash), frame = $("iframe", pv), size = $("[data-size]", pv), copy = $("[data-copy]", pv);
-  paint(frame, f); if (f.name) { document.title = `Preview for ${f.name} | Resolve`; store.set("facts", JSON.stringify(f)); } wirePay(f.name);
+  paint(frame, f); if (f.name) { document.title = `Preview for ${f.name} | Resolve`; store.set("facts", JSON.stringify(f)); }
   size.addEventListener("click", () => { const w = pv.classList.toggle("wide"); size.setAttribute("aria-pressed", w); size.textContent = w ? "Phone view" : "Computer view"; });
   copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); copy.textContent = "Copied"; } catch { prompt("Copy this link:", location.href); } setTimeout(() => (copy.textContent = "Copy link"), 2000); });
   addEventListener("hashchange", () => location.reload());
@@ -87,7 +96,7 @@ if (pv) {
 function fillForms() {
   $$("form[data-track]").forEach((form) => {
     const set = (n, v) => { const i = form.elements[n]; if (i && v) i.value = v; };
-    set("form_page", location.pathname); set("landing_page", store.get("land")); set("came_from", store.get("ref")); set("utm", store.get("utm")); set("campaign_tag", new URLSearchParams(store.get("utm")).get("utm_campaign"));
+    set("form_page", location.pathname); set("landing_page", src.lp); set("came_from", src.ref); set("utm", src.u); set("campaign_tag", src.c);
     set("page_details", store.get("facts")); set("check_result", store.get("check")); for (const n of ["website", "domain"]) { const i = form.elements[n]; if (i && !i.dataset.touched) set(n, store.get("host")); }
     try { const s = JSON.parse(store.get("facts") || "{}"); for (const [n, v] of [["business", form.getAttribute("name") === "back-online-request" ? [s.name, s.city].filter(Boolean).join(", ") : s.name], ["phone", s.phone], ["services", s.name && s.services?.join("\n")], ["area", s.area?.join(", ")], ["hours", s.hours?.join("\n")]]) { const i = form.elements[n]; if (i && v && !i.dataset.touched) i.value = v; } } catch {}
   });
