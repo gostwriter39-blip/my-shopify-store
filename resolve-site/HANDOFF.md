@@ -19,12 +19,10 @@ One website for both services: the $300 Google listing audit (already live) and 
 
 Needs Node 20 or newer, and access to Jack's Netlify account. Project: `resolve-visibility-audit`, id `fe41be70-97cd-42c6-b149-aec47885522d`.
 
-## Before you deploy
-Ask Jack for two Stripe Payment Links and paste them in `site/assets/back-online/config.js`:
-- `payLink`: Website Back Online, $299 once. In Stripe, set the page after payment to `https://audit.getresolve.store/back-online/start/`.
+## This deploy
+Version 1 of this site is already live. The only change since then is `site/assets/back-online/config.js`, which now holds Jack's two Stripe links:
+- `payLink`: Website Back Online, $299 once. In Stripe, the page after payment should be `https://audit.getresolve.store/back-online/start/`.
 - `careLink`: Care plan, $29 a month.
-
-If he doesn't have them yet, leave both empty. The buy buttons then go to the request form, and the site still works.
 
 ## Deploy
 ```
