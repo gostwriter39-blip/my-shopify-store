@@ -20,12 +20,9 @@ One website for both services: the $300 Google listing audit (already live) and 
 Needs Node 20 or newer, and access to Jack's Netlify account. Project: `resolve-visibility-audit`, id `fe41be70-97cd-42c6-b149-aec47885522d`.
 
 ## This deploy
-The site is already live. This version adds motion: a phone on the home page that plays both services, a turning logo, moving buy buttons and sections that glide in. Two new files run it, `site/assets/back-online/motion.css` and `motion.js`, and every page now loads them.
+The site is already live. This version updates what search engines and AI tools read, so both services are described: the structured data on every main page, the home page description, `llms.txt`, and links to the website service from the Alabama, Tulsa and guide pages. The design, page titles, prices and forms didn't change.
 
-Also check on the draft, on a real phone:
-- [ ] The home page phone moves through its four screens by itself.
-- [ ] "Pause motion" under that phone, and in the footer, stops everything.
-- [ ] Scrolling the home page quickly to the bottom leaves no blank sections.
+After it's live, Jack submits `https://audit.getresolve.store/sitemap.xml` in Google Search Console and requests indexing for `/back-online/` and `/website-check/`.
 
 ## Deploy
 ```
